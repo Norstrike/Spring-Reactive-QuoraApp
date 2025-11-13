@@ -1,0 +1,37 @@
+spring:
+  profiles:
+    active:
+      - local
+---
+
+logging:
+  level:
+    org.mongodb.driver.connection: DEBUG
+
+spring:
+  config:
+    activate:
+      on-profile: local
+
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: QuoraApp
+      auto-index-creation: true
+
+
+  kafka:
+    bootstrap-servers: 172.24.209.123:9092
+    consumer:
+      group-id: view-count-consumer
+
+  elasticsearch:
+    uris: http://localhost:9200
+    username: elastic
+    password: C8Fc8GW7AlRVcde8eGwl
+
+
+  output:
+    ansi:
+      enabled: ALWAYS
